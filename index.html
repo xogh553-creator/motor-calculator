@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>산업용 모터 및 인버터 기술 계산기</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      background: #f5f6f8;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 15px;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: #1e293b;
+      margin-top: 0;
+      margin-bottom: 14px;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: #f8fafc;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+      background-color: #fff;
+    }
+
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 16px;
+      background: #eef4ff;
+      border-left: 5px solid #2563eb;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1e40af;
+    }
+
+    .formula {
+      background: #f1f5f9;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 15px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .description-box {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .description-box p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+      font-size: 14px;
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .menu a {
+        margin: 0 8px;
+      }
+      
+      .container {
+        margin: 15px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">Motor Calculator</div>
+      <div class="menu">
+        <a href="#home">홈</a>
+        <a href="#calculator">계산기</a>
+        <a href="#data">자료실</a>
+        <a href="#privacy">개인정보처리방침</a>
+        <a href="#contact">문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 홈 섹션 -->
+    <section id="home" class="card">
+      <h1>모터 전용 계산기</h1>
+      <p>
+        본 웹사이트는 산업용 모터 및 인버터 설계, 시운전, 유지보수 과정에서 자주 사용되는 핵심 계산을 빠르게 수행할 수 있도록 제작된 기술 계산기입니다.
+      </p>
+      <p>
+        현장에서 필요한 기본적인 계산(회전수, 토크, 전류 등)을 복잡한 수식 대입 없이 간단한 입력만으로 즉시 확인할 수 있도록 구성되어 있으며, 설계 및 현장 작업의 프로세스 효율을 극대화하는 것을 목적으로 합니다.
+      </p>
+      <p>
+        또한, 단순한 연산 결과만을 제공하는 도구를 넘어 각 공학 계산식에 대한 기본 이론적 배경과 실무 적용 시 주의사항을 함께 제공하므로, 초급 엔지니어부터 숙련된 실무자까지 안정적인 시스템 엔지니어링을 위한 유용한 참고 자료로 활용할 수 있습니다.
+      </p>
+    </section>
+
+    <!-- 계산기 섹션 영역 시작 -->
+    <div id="calculator">
+      
+      <!-- RPM 계산기 -->
+      <section class="card">
+        <h2>RPM 계산기 (동기 속도)</h2>
+
+        <div class="formula">
+          공식: RPM = 120 × 주파수(Hz) ÷ 극수(P)
+        </div>
+
+        <label for="frequency">주파수 f (Hz)</label>
+        <input type="number" id="frequency" placeholder="예: 60" value="60">
+
+        <label for="poles">극수 P</label>
+        <input type="number" id="poles" placeholder="예: 4" value="4">
+
+        <button onclick="calculateRPM()">RPM 계산하기</button>
+
+        <div id="rpmResult" class="result">결과가 여기에 표시됩니다.</div>
+
+        <div class="description-box">
+          <p>
+            <strong>💡 기술 해설:</strong> 해당 공식은 유도전동기의 회전자계가 회전하는 이론적인 속도인 '동기속도(Synchronous Speed)'를 계산하는 기본 식입니다. 주파수와 모터 내부의 극수에 의해 결정됩니다.
+          </p>
+          <p>
+            실제 산업 현장에서 사용되는 유도모터는 구조적 특성상 회전력(토크)을 유기하기 위해 '슬립(Slip)'이 필수적으로 발생하므로, 위 공식으로 계산된 동기속도보다 약 2%~5%가량 낮은 실제 정격 회전수로 동작하게 됩니다.
+          </p>
+          <p>
+            예를 들어 대한민국 표준 전원인 60Hz 환경에서 4극(4P) 모터의 이론적 동기속도는 1800 RPM이지만, 부하가 인가된 실무 환경에서의 정격 회전수는 슬립이 반영되어 약 1720~1765 RPM 수준으로 관측되는 것이 일반적입니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- 토크 계산기 -->
+      <section class="card">
+        <h2>토크(Torque) 계산기</h2>
+
+        <div class="formula">
+          공식: T = 9550 × P(kW) ÷ RPM
+        </div>
+
+        <label for="power">출력 P (kW)</label>
+        <input type="number" id="power" placeholder="예: 2.2" step="0.1">
+
+        <label for="rpm">회전수 RPM</label>
+        <input type="number" id="rpm" placeholder="예: 1750">
+
+        <button onclick="calculateTorque()">토크 계산하기</button>
+
+        <div id="torqueResult" class="result">결과가 여기에 표시됩니다.</div>
+
+        <div class="description-box">
+          <p>
+            <strong>💡 기술 해설:</strong> 토크(Torque)는 모터 축에서 발생하여 부하를 돌려주는 실질적인 '회전력'을 나타내는 물리량입니다. 시스템의 정적/동적 부하를 견디고 구동하기 위한 감속기 및 모터 용량 선정의 핵심 지표입니다.
+          </p>
+          <p>
+            공식에서 알 수 있듯이, 모터의 용량(kW)이 동일하더라도 회전 속도(RPM)가 낮아질수록 축에서 발생하는 토크는 반비례하여 증가하게 됩니다. 이러한 물리적 메커니즘 때문에 고토크가 필요한 호이스트, 컨베이어, 믹서 등의 설비에는 감속기를 조합하여 RPM을 낮추고 토크를 배가시키는 방식을 적용합니다.
+          </p>
+          <p>
+            본 계산식에서 도출되는 단위는 국제 표준 단위인 N·m(뉴턴 미터) 기준이며, 과거 현장에서 널리 쓰이던 공학 단위인 kgf·m로 변환하고자 할 경우에는 도출된 결과값에 0.101972를 곱하여 환산할 수 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- 전류 계산기 -->
+      <section class="card">
+        <h2>3상 유도모터 정격 전류 계산기</h2>
+
+        <div class="formula">
+          공식: I = P(W) ÷ (√3 × V × 역률 × 효율)
+        </div>
+
+        <label for="kw">출력 P (kW)</label>
+        <input type="number" id="kw" placeholder="예: 2.2" step="0.1">
+
+        <label for="voltage">선간 전압 V (V)</label>
+        <input type="number" id="voltage" placeholder="예: 380">
+
+        <label for="pf">역률 PF (cosφ)</label>
+        <input type="number" id="pf" placeholder="예: 0.85" step="0.01" value="0.85">
+
+        <label for="efficiency">효율 η</label>
+        <input type="number" id="efficiency" placeholder="예: 0.85" step="0.01" value="0.88">
+
+        <button onclick="calculateCurrent()">전류 계산하기</button>
+
+        <div id="currentResult" class="result">결과가 여기에 표시됩니다.</div>
+
+        <div class="description-box">
+          <p>
+            <strong>💡 기술 해설:</strong> 3상 유도전동기의 소비 전류 계산은 공장 설비 배선 설계, 메인 차단기(MCCB) 정격 선정, 전선 굵기 산정 및 전자접촉기(MC)와 EOCR(과전류보호계전기)의 트리거 전류를 세팅하기 위한 필수 프로세스입니다.
+          </p>
+          <p>
+            동일한 기계적 출력(kW)을 내는 모터일지라도 입력 전압이 높을수록 전류값은 낮아지며, 모터 고유의 전기적 특성인 역률(Power Factor) 및 전기 에너지를 기계 에너지로 변환하는 기계적 효율(Efficiency)이 우수할수록 손실 전류가 줄어들어 전류 수치가 낮아집니다.
+          </p>
+          <p>
+            인버터(VFD)를 사용하여 모터 속도를 가변 제어하는 환경에서는 저주파수 구동 시 고조파 왜곡 및 리플 전류가 동반되므로, 본 계산기에서 계산된 정격 조건 전류값에 현장 환경에 따른 열화 여유율(통상 110%~125%)을 고려하여 설비를 보호하도록 설계해야 안전합니다.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 자료실 섹션 -->
+    <section id="data" class="card">
+      <h2>엔지니어링 기술 자료실</h2>
+      <p>
+        본 기술 자료실은 현업 모터 제어 및 인버터 구동 관련 기초 이론과 실무 적용 스킬, 표준 규격 자료를 정립하여 공유하는 아카이브 공간입니다.
+      </p>
+      <p>
+        향후 기계 부하 관성모멘트(J)에 따른 가감속 시간 계산법, 감속기 서비스 팩터(Service Factor) 적용 기준, 고효율 삼상 유도전동기 규제 현황(IE3 프리미엄 효율 등), 인버터 주요 파라미터 세팅 매뉴얼 가이드가 업로드될 예정입니다.
+      </p>
+      <p>
+        현장의 엔지니어가 복잡한 이론서적을 뒤지지 않고도 당사 페이지의 요약 자료를 통해 실무 오동작 및 트러블슈팅(과전압 트립, 과전류 에러 등) 문제를 즉각 해결할 수 있도록 실용성 위주의 공학 콘텐츠를 지속 보강해 나갈 것입니다.
+      </p>
+    </section>
+
+    <!-- 개인정보처리방침 섹션 -->
+    <section id="privacy" class="card">
+      <h2>개인정보처리방침</h2>
+      <p>
+        본 웹사이트(Motor Calculator)는 별도의 회원가입 절차, 로그인, 혹은 사용자의 민감한 개인정보를 수집하거나 서버에 입력받는 기능을 일체 포함하지 않는 순수 도구형 유틸리티 웹페이지입니다.
+      </p>
+      <p>
+        엔지니어가 수치 계산을 위해 입력 폼(Input Form)에 작성하는 주파수, 전압, 효율 등의 모든 매개변수 데이터는 외부 서버로 전송되거나 누출되지 않으며, 전적으로 사용자의 웹 브라우저 로컬 환경 내에서 클라이언트 사이드 스크립트(JavaScript)에 의해 휘발성으로 연산 처리됨을 엄격히 고지합니다.
+      </p>
+      <p>
+        다만, 구글 애드센스(Google AdSense) 등 제3자 광고 게재 파트너 시스템이 웹페이지 트래픽 최적화 및 사용자 맞춤형 광고 송출을 위해 브라우저 쿠키(Cookie) 데이터를 활용할 수 있으며, 이에 대한 거부는 사용자의 웹 브라우저 설정을 통해 상시 제어 가능합니다.
+      </p>
+    </section>
+
+    <!-- 문의 섹션 -->
+    <section id="contact" class="card">
+      <h2>기술 문의 및 피드백</h2>
+      <p>
+        본 모터 기술 계산기 서비스를 이용하시면서 계산 공식의 논리적 오류를 발견하셨거나, 현업 유틸리티 기능 추가(예: 컨베이어 용량 산정, 관성 매칭 계산 툴 등)가 필요하다고 판단되시는 엔지니어분들께서는 아래 채널을 통해 언제든 편하게 의견을 접수해 주시기 바랍니다.
+      </p>
+      <p>
+        인버터 에러 코드 대처법이나 드라이브 선정 관련 기술적 애로사항에 대한 피드백도 적극 수렴하여 웹사이트 기능 업데이트에 적극 반영하도록 하겠습니다.
+      </p>
+      <p style="font-size: 16px; color: #0f172a; margin-top: 15px;">
+        📧 관리자 이메일: <strong style="color: #2563eb;">mytool8535@naver.com</strong>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Motor Calculator. All rights reserved. Industrial Engineering Tools Studio.
+  </footer>
+
+  <!-- 공학 연산 스크립트 -->
+  <script>
+    // 1. RPM 계산 함수
+    function calculateRPM() {
+      const f = Number(document.getElementById("frequency").value);
+      const p = Number(document.getElementById("poles").value);
+
+      if (!f || !p) {
+        document.getElementById("rpmResult").innerText = "오류: 주파수와 극수를 모두 정확히 입력하세요.";
+        return;
+      }
+      if (p <= 0 || p % 2 !== 0) {
+        document.getElementById("rpmResult").innerText = "오류: 모터 극수는 2, 4, 6, 8 등의 짝수 정수여야 합니다.";
+        return;
+      }
+
+      const rpm = (120 * f) / p;
+      document.getElementById("rpmResult").innerText = `계산 결과: 동기 속도 ${rpm.toFixed(0)} RPM`;
+    }
+
+    // 2. 토크 계산 함수
+    function calculateTorque() {
+      const power = Number(document.getElementById("power").value);
+      const rpm = Number(document.getElementById("rpm").value);
+
+      if (!power || !rpm) {
+        document.getElementById("torqueResult").innerText = "오류: 모터 정격 출력(kW)과 회전수(RPM)를 입력하세요.";
+        return;
+      }
+      if (rpm <= 0) {
+        document.getElementById("torqueResult").innerText = "오류: 회전수(RPM)는 0보다 커야 합니다.";
+        return;
+      }
+
+      const torqueNm = (9550 * power) / rpm;
+      const torqueKgfm = torqueNm * 0.101972;
+      
+      document.getElementById("torqueResult").innerHTML = `계산 결과:<br>• ${torqueNm.toFixed(2)} N·m<br>• ${torqueKgfm.toFixed(2)} kgf·m`;
+    }
+
+    // 3. 3상 전류 계산 함수
+    function calculateCurrent() {
+      const kw = Number(document.getElementById("kw").value);
+      const voltage = Number(document.getElementById("voltage").value);
+      const pf = Number(document.getElementById("pf").value);
+      const efficiency = Number(document.getElementById("efficiency").value);
+
+      if (!kw || !voltage || !pf || !efficiency) {
+        document.getElementById("currentResult").innerText = "오류: 출력, 전압, 역률, 효율을 빠짐없이 입력하세요.";
+        return;
+      }
+      if (pf <= 0 || pf > 1 || efficiency <= 0 || efficiency > 1) {
+        document.getElementById("currentResult").innerText = "오류: 역률과 효율은 0 초과 1 이하의 소수점 값이어야 합니다. (예: 0.85)";
+        return;
+      }
+
+      const watt = kw * 1000;
+      // 3상 전류 공식: I = W / (sqrt(3) * V * PF * Eff)
+      const current = watt / (Math.sqrt(3) * voltage * pf * efficiency);
+
+      document.getElementById("currentResult").innerText = `계산 결과: 정격 전류 약 ${current.toFixed(2)} A`;
+    }
+  </script>
+
+</body>
+</html>
