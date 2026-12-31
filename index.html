@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>산업용 모터 및 인버터 기술 계산기</title>
+  <meta name="description" content="동기속도, 토크, 3상 모터 정격 전류를 현장에서 바로 계산하는 산업용 모터·인버터 기술 계산기" />
 
   <style>
     * {
@@ -304,7 +305,7 @@
         <input type="number" id="pf" placeholder="예: 0.85" step="0.01" value="0.85">
 
         <label for="efficiency">효율 η</label>
-        <input type="number" id="efficiency" placeholder="예: 0.85" step="0.01" value="0.88">
+        <input type="number" id="efficiency" placeholder="예: 0.88" step="0.01" value="0.88">
 
         <button onclick="calculateCurrent()">전류 계산하기</button>
 
@@ -369,11 +370,13 @@
   </main>
 
   <footer>
-    © 2026 Motor Calculator. All rights reserved. Industrial Engineering Tools Studio.
+    © <span id="year"></span> Motor Calculator. All rights reserved. Industrial Engineering Tools Studio.
   </footer>
 
   <!-- 공학 연산 스크립트 -->
   <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
     // 1. RPM 계산 함수
     function calculateRPM() {
       const f = Number(document.getElementById("frequency").value);
@@ -381,6 +384,10 @@
 
       if (!f || !p) {
         document.getElementById("rpmResult").innerText = "오류: 주파수와 극수를 모두 정확히 입력하세요.";
+        return;
+      }
+      if (f <= 0) {
+        document.getElementById("rpmResult").innerText = "오류: 주파수(Hz)는 0보다 커야 합니다.";
         return;
       }
       if (p <= 0 || p % 2 !== 0) {
@@ -399,6 +406,10 @@
 
       if (!power || !rpm) {
         document.getElementById("torqueResult").innerText = "오류: 모터 정격 출력(kW)과 회전수(RPM)를 입력하세요.";
+        return;
+      }
+      if (power <= 0) {
+        document.getElementById("torqueResult").innerText = "오류: 모터 정격 출력(kW)은 0보다 커야 합니다.";
         return;
       }
       if (rpm <= 0) {
@@ -421,6 +432,10 @@
 
       if (!kw || !voltage || !pf || !efficiency) {
         document.getElementById("currentResult").innerText = "오류: 출력, 전압, 역률, 효율을 빠짐없이 입력하세요.";
+        return;
+      }
+      if (kw <= 0 || voltage <= 0) {
+        document.getElementById("currentResult").innerText = "오류: 출력(kW)과 선간 전압(V)은 0보다 커야 합니다.";
         return;
       }
       if (pf <= 0 || pf > 1 || efficiency <= 0 || efficiency > 1) {
